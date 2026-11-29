@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manage Courses - Cloud LMS</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f0f4f8;
+            padding: 30px;
+        }
+
+        h1 {
+            color: #173b72;
+            text-align: center;
+        }
+
+        .box {
+            background: white;
+            max-width: 600px;
+            margin: 25px auto;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px #ccc;
+        }
+
+        input, textarea {
+            width: 95%;
+            padding: 12px;
+            margin: 10px 0;
+        }
+
+        button {
+            background: #173b72;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .course {
+            background: #f0f4f8;
+            padding: 15px;
+            margin: 12px 0;
+            border-radius: 8px;
+        }
+
+        a {
+            color: #173b72;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Manage Courses</h1>
+
+<div class="box">
+    <h2>Add New Course</h2>
+
+    <form method="POST">
+        <input type="text" name="course_name"
+               placeholder="Course Name" required>
+
+        <textarea name="description"
+                  placeholder="Course Description"
+                  rows="4"></textarea>
+
+        <button type="submit">Add Course</button>
+    </form>
+</div>
+
+<div class="box">
+    <h2>All Courses</h2>
+
+    {% for course in courses %}
+        <div class="course">
+            <h3>{{ course['course_name'] }}</h3>
+            <p>{{ course['description'] }}</p>
+        </div>
+    {% else %}
+        <p>No courses available.</p>
+    {% endfor %}
+</div>
+
+<p style="text-align:center;">
+    <a href="/teacher-dashboard">Back to Dashboard</a>
+</p>
+
+</body>
+</html>

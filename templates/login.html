@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud LMS - Login</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f4f8;
+            min-height: 100vh;
+        }
+
+        header {
+            background: #173b72;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        nav {
+            background: #102b52;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 15px;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #173b72;
+            margin-bottom: 30px;
+        }
+
+        .login-boxes {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            width: 260px;
+            padding: 30px 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 12px #cccccc;
+        }
+
+        .card h3 {
+            color: #173b72;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            color: #555;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .button {
+            display: inline-block;
+            background: #173b72;
+            color: white;
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 6px;
+        }
+
+        .button:hover {
+            background: #28599c;
+        }
+
+        footer {
+            background: #102b52;
+            color: white;
+            text-align: center;
+            padding: 18px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Cloud-Based Learning Management System</h1>
+    <p>Login to Your Account</p>
+</header>
+
+<nav>
+    <a href="/">Home</a>
+    <a href="/login">Login</a>
+</nav>
+
+<div class="container">
+
+    <h2>Select Your Login Type</h2>
+
+    <div class="login-boxes">
+
+        <div class="card">
+            <h3>Student Login</h3>
+            <p>Access your courses, notes, assignments and results.</p>
+            <a href="/student-login" class="button">Student Login</a>
+        </div>
+
+        <div class="card">
+            <h3>Teacher Login</h3>
+            <p>Manage courses, study notes and student assignments.</p>
+            <a href="/teacher-login" class="button">Teacher Login</a>
+        </div>
+
+        <div class="card">
+            <h3>Admin Login</h3>
+            <p>Manage students, teachers and LMS activities.</p>
+            <a href="/admin-login" class="button">Admin Login</a>
+        </div>
+
+    </div>
+</div>
+
+<footer>
+    <p>Cloud-Based Learning Management System</p>
+</footer>
+
+</body>
+</html>

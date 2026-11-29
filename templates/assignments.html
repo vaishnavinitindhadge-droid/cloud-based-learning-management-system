@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignments | Cloud LMS</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+            margin: 0;
+            padding: 30px;
+            color: #173b72;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            margin: 15px 0;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px #ccc;
+        }
+
+        h1 {
+            color: #174ea6;
+            text-align: center;
+        }
+
+        a {
+            display: inline-block;
+            background: #174ea6;
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Student Assignments</h1>
+    <p>Complete your assignments on time.</p>
+
+    {% for assignment in assignments %}
+    <div class="card">
+        <h3>{{ assignment['title'] }}</h3>
+        <p>{{ assignment['description'] }}</p>
+        <p>Status: Pending</p>
+    </div>
+    {% else %}
+    <p>No assignments available.</p>
+    {% endfor %}
+
+    <center>
+        <a href="/student-dashboard">Back to Dashboard</a>
+    </center>
+
+</div>
+
+</body>
+</html>

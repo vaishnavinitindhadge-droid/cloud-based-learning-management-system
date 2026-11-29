@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Study Notes - Cloud LMS</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f9;
+            padding: 30px;
+        }
+        h1 {
+            color: #174ea6;
+            text-align: center;
+        }
+        .card {
+            background: white;
+            padding: 20px;
+            margin: 20px auto;
+            max-width: 600px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #ccc;
+        }
+        .download {
+            display: inline-block;
+            background: #174ea6;
+            color: white;
+            padding: 10px 16px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Study Notes</h1>
+
+{% for note in notes %}
+<div class="card">
+    <h2>{{ note['title'] }}</h2>
+    <p>File: {{ note['file_name'] }}</p>
+
+    <a class="download"
+       href="{{ url_for('static', filename='notes/' ~ note['file_name']) }}"
+       download>
+       Download PDF
+    </a>
+</div>
+{% else %}
+<p>No study notes available.</p>
+{% endfor %}
+
+</body>
+</html>

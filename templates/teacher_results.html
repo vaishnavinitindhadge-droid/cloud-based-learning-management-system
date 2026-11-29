@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Results - Cloud LMS</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f0f4f8;
+            padding: 30px;
+        }
+
+        h1 {
+            color: #173b72;
+            text-align: center;
+        }
+
+        .box {
+            background: white;
+            max-width: 800px;
+            margin: 25px auto;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px #ccc;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        th {
+            background: #173b72;
+            color: white;
+        }
+
+        a {
+            color: #173b72;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Student Results</h1>
+
+<div class="box">
+    <table>
+        <tr>
+            <th>Student Email</th>
+            <th>Subject</th>
+            <th>Marks</th>
+        </tr>
+
+        {% for result in results %}
+        <tr>
+            <td>{{ result['student_email'] }}</td>
+            <td>{{ result['subject'] }}</td>
+            <td>{{ result['marks'] }}</td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="3">No results available.</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+<p style="text-align:center;">
+    <a href="/teacher-dashboard">Back to Dashboard</a>
+</p>
+
+</body>
+</html>

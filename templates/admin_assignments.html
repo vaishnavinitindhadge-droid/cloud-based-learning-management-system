@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Assignments</title>
+</head>
+<body style="font-family:Arial;background:#f0f4f8;padding:30px;">
+<h1 style="text-align:center;color:#173b72;">Admin - Manage Assignments</h1>
+
+<div style="background:white;padding:25px;margin:auto;max-width:700px;">
+    {% for assignment in assignments %}
+    <div style="padding:15px;background:#f0f4f8;margin:10px;">
+        <h3>{{ assignment['title'] }}</h3>
+        <p>{{ assignment['description'] }}</p>
+    </div>
+    {% else %}
+    <p>No assignments available.</p>
+    {% endfor %}
+</div>
+
+<p style="text-align:center;"><a href="/admin-dashboard">Back to Dashboard</a></p>
+</body>
+</html>

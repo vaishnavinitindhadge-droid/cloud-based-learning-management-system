@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud LMS - Courses</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f0f4f8;
+            color: #173b72;
+        }
+
+        header {
+            background: #173b72;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 40px 20px;
+        }
+
+        .card {
+            background: white;
+            width: 250px;
+            padding: 25px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px #ccc;
+        }
+
+        .button {
+            display: inline-block;
+            background: #173b72;
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>📚 Cloud LMS - Courses</h1>
+    <p>Explore Your Learning Courses</p>
+</header>
+
+<div class="container">
+
+    {% for course in courses %}
+    <div class="card">
+        <h2>{{ course['course_name'] }}</h2>
+        <p>{{ course['description'] }}</p>
+    </div>
+    {% else %}
+    <p>No courses available.</p>
+    {% endfor %}
+
+</div>
+
+<center>
+    <a href="/student-dashboard" class="button">Back to Dashboard</a>
+</center>
+
+</body>
+</html>

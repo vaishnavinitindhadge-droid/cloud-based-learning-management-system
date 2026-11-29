@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manage Assignments - Cloud LMS</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f0f4f8;
+            padding: 30px;
+        }
+
+        h1 {
+            color: #173b72;
+            text-align: center;
+        }
+
+        .box {
+            background: white;
+            max-width: 600px;
+            margin: 25px auto;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px #ccc;
+        }
+
+        input, textarea {
+            width: 95%;
+            padding: 12px;
+            margin: 10px 0;
+        }
+
+        button {
+            background: #173b72;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .assignment {
+            background: #f0f4f8;
+            padding: 15px;
+            margin: 12px 0;
+            border-radius: 8px;
+        }
+
+        a {
+            color: #173b72;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Manage Assignments</h1>
+
+<div class="box">
+    <h2>Add New Assignment</h2>
+
+    <form method="POST">
+        <input type="text"
+               name="title"
+               placeholder="Assignment Title"
+               required>
+
+        <textarea name="description"
+                  placeholder="Assignment Description"
+                  rows="4"
+                  required></textarea>
+
+        <button type="submit">Add Assignment</button>
+    </form>
+</div>
+
+<div class="box">
+    <h2>All Assignments</h2>
+
+    {% for assignment in assignments %}
+        <div class="assignment">
+            <h3>{{ assignment['title'] }}</h3>
+            <p>{{ assignment['description'] }}</p>
+        </div>
+    {% else %}
+        <p>No assignments available.</p>
+    {% endfor %}
+</div>
+
+<p style="text-align:center;">
+    <a href="/teacher-dashboard">Back to Dashboard</a>
+</p>
+
+</body>
+</html>

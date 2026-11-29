@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Manage Notes</title>
+</head>
+<body style="font-family:Arial;background:#f0f4f8;padding:30px;">
+<h1 style="text-align:center;color:#173b72;">Admin - Manage Notes</h1>
+
+<div style="background:white;padding:25px;margin:auto;max-width:700px;">
+    {% for note in notes %}
+    <div style="padding:15px;background:#f0f4f8;margin:10px;">
+        <h3>{{ note['title'] }}</h3>
+        <p>{{ note['file_name'] }}</p>
+        <a href="{{ url_for('static',filename='notes/' ~ note['file_name']) }}" target="_blank">View PDF</a>
+    </div>
+    {% else %}
+    <p>No notes available.</p>
+    {% endfor %}
+</div>
+
+<p style="text-align:center;"><a href="/admin-dashboard">Back to Dashboard</a></p>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - Cloud LMS</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f4f8;
+            color: #222;
+        }
+
+        header {
+            background: #173b72;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        nav {
+            background: #102b52;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 15px;
+        }
+
+        .welcome {
+            text-align: center;
+            padding: 40px 15px;
+        }
+
+        .welcome h2 {
+            color: #173b72;
+            margin-bottom: 15px;
+        }
+
+        .dashboard {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 22px;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            width: 240px;
+            padding: 30px 20px;
+            text-align: center;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px #cccccc;
+        }
+
+        .card h3 {
+            color: #173b72;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .button {
+            display: inline-block;
+            background: #173b72;
+            color: white;
+            text-decoration: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+        }
+
+        .button:hover {
+            background: #28599c;
+        }
+
+        footer {
+            background: #102b52;
+            color: white;
+            text-align: center;
+            padding: 18px;
+            margin-top: 35px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Cloud-Based Learning Management System</h1>
+        <p>Student Dashboard</p>
+    </header>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/student-dashboard">Dashboard</a>
+        <a href="/logout">Logout</a>
+    </nav>
+
+    <section class="welcome">
+        <h2>Welcome, {{ name }}! 🎓</h2>
+        <p>Welcome to your learning dashboard.</p>
+        <p>Access all your learning resources in one place.</p>
+    </section>
+
+    <section class="dashboard">
+
+        <div class="card">
+            <h3>📚 Courses</h3>
+            <p>Explore your available courses and subjects.</p>
+            <a href="/courses" class="button">View Courses</a>
+        </div>
+
+        <div class="card">
+            <h3>📖 Study Notes</h3>
+            <p>Access your study notes and learning materials.</p>
+            <a href="/notes" class="button">View Notes</a>
+        </div>
+
+        <div class="card">
+            <h3>📝 Assignments</h3>
+            <p>View assignments and instructions.</p>
+            <a href="/assignments" class="button">View Assignments</a>
+        </div>
+
+        <div class="card">
+            <h3>📊 Results</h3>
+            <p>Check your academic performance and results.</p>
+            <a href="/results" class="button">View Results</a>
+        </div>
+
+    </section>
+
+    <footer>
+        <p>Cloud LMS | B.Sc. Cloud Computing Project</p>
+    </footer>
+
+</body>
+</html>

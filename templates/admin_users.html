@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manage Users - Cloud LMS</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f0f4f8;
+            padding: 30px;
+        }
+
+        h1 {
+            color: #173b72;
+            text-align: center;
+        }
+
+        .box {
+            background: white;
+            max-width: 800px;
+            margin: 25px auto;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px #ccc;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #173b72;
+            color: white;
+        }
+
+        a {
+            color: #173b72;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Admin - Manage Users</h1>
+
+<div class="box">
+    <h2>Students</h2>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+        </tr>
+
+        {% for student in students %}
+        <tr>
+            <td>{{ student['id'] }}</td>
+            <td>{{ student['name'] }}</td>
+            <td>{{ student['email'] }}</td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="3">No students found.</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+<div class="box">
+    <h2>Teachers</h2>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+        </tr>
+
+        {% for teacher in teachers %}
+        <tr>
+            <td>{{ teacher['id'] }}</td>
+            <td>{{ teacher['name'] }}</td>
+            <td>{{ teacher['email'] }}</td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="3">No teachers found.</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+<p style="text-align:center;">
+    <a href="/admin-dashboard">Back to Dashboard</a>
+</p>
+
+</body>
+</html>
