@@ -6,3 +6,13 @@ __pycache__/
 .env
 
 *_backup.py
+
+# Terraform sensitive files
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+crash.log
+override.tf
+override.tf.json
